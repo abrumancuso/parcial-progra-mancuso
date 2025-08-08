@@ -9,15 +9,25 @@ export default function MovieDetail({ id }) {
   const [movieDetail, setMovieDetail] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const API_URL = ``;
+  const API_URL = `https://api.themoviedb.org/3/movie/[ID_MOVIE]?api_key=eb7e3fd7272143562cec959061b5eb32`;
 
   useEffect(() => {
     const fetchMovieDetail = async () => {
-      // 1B. Completar esta función
-      
+      try {
+        setLoading(true);
+        const url = API_URL.replace('[ID_MOVIE]', id);
+        const response = await axios.get(url);
+        setMovieDetail(response.data);
+      } catch (error) {
+        console.error('Error', error);
+      } finally {
+        setLoading(false);
+      }
     };
-   
+
+    if (id) fetchMovieDetail();
   }, [id]);
+
   return (
     <>
       {loading && <p>Loading...</p>}
@@ -26,18 +36,29 @@ export default function MovieDetail({ id }) {
           <div className='col_6  flex justify-center p-10'>
             <div className='relative w-[500px] h-[500px]'>
               <Image
-                src={`https://image.tmdb.org/t/p/original/`}
+                src={
+                  movieDetail?.poster_path
+                    ? `https://image.tmdb.org/t/p/original${movieDetail.poster_path}`
+                    : '/placeholder.png'
+                }
                 fill={true}
-                alt={''}
+                alt={movieDetail?.title || 'Movie poster'}
+                sizes="500px"
+                priority
               />
             </div>
           </div>
           <div className='col_6 flex flex-col justify-center p-10'>
-            <h1 className='text-2xl font-bold mb-8'>Title</h1>
-            <p className='mb-10'>Overview</p>
+            <h1 className='text-2xl font-bold mb-8'>{movieDetail?.title || 'Title'}</h1>
+            <p className='mb-10'>{movieDetail?.overview || 'Overview'}</p>
+
             {/* 3 Listado de generos */}
-            <ul className='generos mb-10'>
-             
+            <ul className='generos mb-10 flex flex-wrap gap-2'>
+              {movieDetail.genres.map((g) => (
+                <li key={g.id} className='bg-gray-800 px-3 py-1 rounded-full text-sm'>
+                  {g.name}
+                </li>
+              ))}
             </ul>
 
             <div className='flex gap-5'>
@@ -45,7 +66,7 @@ export default function MovieDetail({ id }) {
                 className='bg-white rounded-xl p-2 w-[150px] text-black text-center hover:bg-opacity-50'
                 href='/'
               >
-                Back
+                Atrás
               </Link>
             </div>
           </div>

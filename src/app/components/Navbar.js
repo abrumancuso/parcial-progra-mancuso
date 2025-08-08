@@ -14,7 +14,7 @@ export default function Navbar() {
             <Link href='/'>Home</Link>
           </li>
           <li>
-            About
+          <Link href='/about'> About Me</Link>
           </li>
         </ul>
       </nav>

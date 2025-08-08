@@ -1,20 +1,23 @@
-import Image from 'next/image';
-import Link from 'next/link';
-export default function Card({movie}) {
+
+import Link from "next/link";
+
+export default function Card({ movie }) {
   return (
-       <div
-        key={movie.id}
-        className='col_3 flex flex-col justify-center items-center gap-3 bg-white p-4 rounded-lg text-black'
-      >
-        <Image
-          src={`https://image.tmdb.org/t/p/original/`}
-          width={500}
-          height={200}
-          alt={''}
-          className='rounded-lg'
-        />
-        <h2>titulo</h2>
-        <Link href={``}>Ver detalle</Link>
+    <div className="bg-gray-900 rounded-lg overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-200">
+      <img
+        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+        alt={movie.title}
+        className="w-full h-80 object-cover"
+      />
+      <div className="p-4">
+        <h2 className="text-white font-bold text-lg mb-2">{movie.title}</h2>
+        <Link
+          href={`/movie/${movie.id}`}
+          className="text-blue-400 hover:underline"
+        >
+          Ver detalles
+        </Link>
       </div>
-  )
+    </div>
+  );
 }
